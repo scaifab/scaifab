@@ -12,7 +12,7 @@
 
 ## Why `scaifab`?
 
-Modern scientific AI workflows—spanning Numerical Weather Prediction (NWP) / climate foundation models, AI-coupled Computational Fluid Dynamics (CFD) surrogates, and long-context multi-modal reasoning—break traditional cluster boundaries:
+Modern scientific AI workflows, spanning Numerical Weather Prediction (NWP) / climate foundation models, AI-coupled Computational Fluid Dynamics (CFD) surrogates, and long-context multi-modal reasoning, break traditional cluster boundaries:
 
 1. **Compute & Power Mismatch:** Monolithic serving forces research centres to over-provision costly on-premises GPUs for peak memory bandwidth, leaving clusters underutilized (30–50%) off-peak while burning baseline power.
 2. **Trust & Sovereignty Deficit:** Traditional HPC schedulers (such as Slurm) rely on perimeter-based trust models, blocking teams from bursting workloads to elastic neoclouds when sovereign atmospheric grids or proprietary CFD geometry meshes are involved.
@@ -23,7 +23,7 @@ Modern scientific AI workflows—spanning Numerical Weather Prediction (NWP) / c
 ## Core Design Principles
 
 * **Zero Trust Orchestration First (Negotiate -> Provision -> Expose):** Before any compute is allocated, `scaifab` lines up latency SLAs, inline Data Loss Prevention (DLP) policies, and cryptographic workload identities (SPIFFE/SPIRE). Once verified, it dynamically provisions neocloud Pods/VMs, wires micro-segmented mTLS/WireGuard tunnels, and registers them cleanly into Slurm so researchers keep their familiar UX.
-* **Zero-Touch Wrapped in Zero-Trust:** Every automated edge or cloud provisioning action ("zero-touch") introduces a potential trust deficit. `scaifab` wraps future zero-touch edge onboarding inside a strict Zero-Trust cryptographic envelope—ensuring autonomous instruments and burst nodes self-assemble only after hardware/workload attestation and DLP verification.
+* **Zero-Touch Wrapped in Zero-Trust:** Every automated edge or cloud provisioning action ("zero-touch") introduces a potential trust deficit. `scaifab` wraps future zero-touch edge onboarding inside a strict Zero-Trust cryptographic envelope, ensuring autonomous instruments and burst nodes self-assemble only after hardware/workload attestation and DLP verification.
 * **Heterogeneous Observability Across Every Hop:** Correlates hardware metrics (NVIDIA DCGM, AMD SMI), inference stage queues (`vLLM` / `Dynamo`), and live WAN telemetry (`RTT`, jitter, effective throughput) across mixed silicon and schedulers.
 
 ---
@@ -68,7 +68,7 @@ Modern scientific AI workflows—spanning Numerical Weather Prediction (NWP) / c
 ### 1. SciAI Researchers, HPC Admins & SciFM App Builders (`scaifabctl` + Python SDK)
 
 * **For SciAI Researchers & HPC Admins:** Submit standard `sbatch` jobs while `scaifab` transparently provisions zero-trust neocloud burst capacity and exposes `mtr`-style hop-by-hop diagnostics (`scaifabctl trace`) across storage, Prefill, WAN, and Decode stages.
-* **For SciFM Users & App Builders:** Call domain-specific Scientific Foundation Models (weather/climate, CFD aerodynamics, materials, genomics) via a lightweight **Python SDK (`import scaifab`)** or **OpenAI-compatible endpoint**—automatically enforcing per-app latency SLAs (`TTFT` / `TPOT`), spot-cost caps, and inline DLP protection so sovereign telemetry or proprietary CAD/CFD meshes never leak to external clouds.
+* **For SciFM Users & App Builders:** Call domain-specific Scientific Foundation Models (weather/climate, CFD aerodynamics, materials, genomics) via a lightweight **Python SDK (`import scaifab`)** or **OpenAI-compatible endpoint**, automatically enforcing per-app latency SLAs (`TTFT` / `TPOT`), spot-cost caps, and inline DLP protection so sovereign telemetry or proprietary CAD/CFD meshes never leak to external clouds.
 
 ```text
 $ scaifabctl trace --job era5-ensemble-019 --route hybrid-pd
@@ -88,7 +88,7 @@ BOTTLENECK HINT: WAN uplink at 98.7% capacity (108.6/110 Mbps) — INT4 KV compr
 ### 2. HPC Grid, Neocloud & Enterprise Platform Teams (Kubernetes Operator + Prometheus/Grafana)
 
 * **For Enterprise Platform Teams:** Manage routing and compliance policies declaratively via Kubernetes CRDs (`DisaggregatedPipeline`, `TrustPolicy`) and monitor fleet-wide SLA compliance, power efficiency (`Watts/token`), spot cost attribution, and SPIFFE/DLP audit logs via OpenTelemetry, Prometheus, and Grafana. 
-* **For HPC Grid & Neocloud Operators:** Federate idle university, national lab, and neocloud GPU cycles into a shared compute grid—enforcing zero-trust tenant isolation and instant Slurm preemption failover when local priority jobs arrive.
+* **For HPC Grid & Neocloud Operators:** Federate idle university, national lab, and neocloud GPU cycles into a shared compute grid, enforcing zero-trust tenant isolation and instant Slurm preemption failover when local priority jobs arrive.
 
 ---
 
