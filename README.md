@@ -97,6 +97,7 @@ BOTTLENECK HINT: WAN uplink at 98.7% capacity (108.6/110 Mbps) — INT4 KV compr
 > **Project Status:** `scaifab` is currently in active **Pre-Alpha (v0.1)** development ahead of **ISC High Performance 2027**. Interfaces and policies are evolving rapidly and are intended for research evaluation and pilot testing rather than production clusters.
 
 ```bash
+# v0.1-alpha DevX ... **coming soon** 
 git clone https://github.com/scaifab/scaifab.git
 cd scaifab
 go build -o bin/scaifabctl ./cmd/scaifabctl
@@ -122,7 +123,7 @@ go build -o bin/scaifabctl ./cmd/scaifabctl
 
 ## Design Partners & Contributing
 
-We are actively seeking **2–3 HPC centres, university RSE groups, or regulated R&D teams** as early design partners for `v0.1` pilot testing.
+Looking for **2–3 HPC centres, university RSE groups, or regulated R&D teams** as early design partners for `v0.1` pilot testing.
 
 * Open an issue at [github.com/scaifab/scaifab/issues](https://github.com/scaifab/scaifab/issues) to collaborate.
 * Licensed under the [Apache License 2.0](LICENSE).
