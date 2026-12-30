@@ -85,9 +85,10 @@ END-TO-END KPIs:  TTFT: 185.9 ms  |  TPOT: 14.9 ms/tok  |  On-Prem GPU Util: 93%
 BOTTLENECK HINT: WAN uplink at 98.7% capacity (108.6/110 Mbps) — INT4 KV compression active (4.2x)
 ```
 
-### 2. Enterprise & Platform Teams (Kubernetes Operator + Prometheus/Grafana)
+### 2. HPC Grid, Neocloud & Enterprise Platform Teams (Kubernetes Operator + Prometheus/Grafana)
 
-Platform operators manage policies declaratively via Kubernetes CRDs (`DisaggregatedPipeline`, `TrustPolicy`) and monitor fleet-wide SLA compliance, power efficiency (`Watts/token`), spot cost attribution, and SPIFFE/DLP audit logs via OpenTelemetry, Prometheus, and Grafana.
+* **For HPC Grid & Neocloud Operators:** Federate idle university, national lab, and neocloud GPU cycles into a shared compute grid—enforcing zero-trust tenant isolation and instant Slurm preemption failover when local priority jobs arrive.
+* **For Enterprise Platform Teams:** Manage routing and compliance policies declaratively via Kubernetes CRDs (`DisaggregatedPipeline`, `TrustPolicy`) and monitor fleet-wide SLA compliance, power efficiency (`Watts/token`), spot cost attribution, and SPIFFE/DLP audit logs via OpenTelemetry, Prometheus, and Grafana. 
 
 ---
 
